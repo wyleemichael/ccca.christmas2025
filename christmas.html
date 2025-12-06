@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="zh-Hans">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>圣诞舞台剧邀请函</title>
+  <style>
+    body {
+      font-family: "Arial", sans-serif;
+      margin: 0;
+      padding: 0;
+      background: #000;
+      color: #d4af37; /* gold */
+    }
+    .hero {
+      text-align: center;
+      padding: 60px 20px;
+      background: #111;
+      color: #d4af37;
+    }
+    .hero h1 {
+      font-size: 40px;
+      margin-bottom: 10px;
+    }
+    .hero p {
+      font-size: 20px;
+      color: #ccc;
+    }
+    .section {
+      max-width: 800px;
+      margin: 40px auto;
+      padding: 20px;
+      background: #111;
+      border-radius: 16px;
+      box-shadow: 0 4px 12px rgba(255,255,255,0.1);
+      color: #d4af37;
+    }
+    .section h2 {
+      color: #c0c0c0; /* silver */
+    }
+    .section img {
+      width: 100%;
+      border-radius: 10px;
+    }
+    .video-container {
+      position: relative;
+      padding-bottom: 56.25%;
+      height: 0;
+      overflow: hidden;
+      border-radius: 12px;
+    }
+    .video-container iframe {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+    }
+    .countdown {
+      font-size: 28px;
+      text-align: center;
+      margin-top: 20px;
+      color: #c0c0c0;
+    }
+    footer {
+      text-align: center;
+      padding: 30px;
+      font-size: 14px;
+      color: #777;
+    }
+  </style>
+</head>
+<body>
+  <div class="hero">
+    <h1>恩典基督联谊社诚邀您</h1>
+    <h1>🎄 欢庆圣诞 </h1>
+    <p>我们为你点亮冬夜，让故事在灯光下复活。</p>
+  </div>
+
+  <div class="section">
+    <h2>📬 圣诞电子邀请卡</h2>
+    <p>欢迎来到属于这个季节的温柔仪式感。</p>
+    <!-- 在此处放你的圣诞邀请卡图片 -->
+    <img src="your-invite-card.jpg" alt="圣诞邀请卡" />
+  </div>
+
+  <div class="section">
+    <h2>🎬 舞台剧预告片</h2>
+    <p>先睹为快，让你感受故事的第一道心跳。</p>
+    <div class="video-container">
+      <iframe src="https://drive.google.com/file/d/1lkFjl8kXbXLMOMG18M3_a8AacmazEehO/preview" frameborder="0" allowfullscreen></iframe>
+  </div>
+  </div>
+
+  <footer>© 2025 圣诞舞台剧邀请函</footer>
+  <div class="section">
+    <h2>⏳ 圣诞舞台剧倒数</h2>
+    <p>2025年12月21日（星期日）早上10点</p>
+    <div class="countdown" id="countdown">Loading...</div>
+  </div>
+
+  <div class="section">
+    <h2>📍 活动地点</h2>
+    <p>2nd Floor, Cheras Sentral Mall</p>
+    <div class="video-container" style="padding-bottom: 40%;">
+      <iframe src="https://www.google.com/maps?q=Cheras+Sentral+Mall+Kuala+Lumpur&output=embed" frameborder="0"></iframe>
+    </div>
+  </div>
+
+  <script>
+    const targetDate = new Date('2025-12-21T10:00:00+08:00').getTime();
+    const countdownEl = document.getElementById('countdown');
+    setInterval(() => {
+      const now = new Date().getTime();
+      const diff = targetDate - now;
+      if (diff <= 0) {
+        countdownEl.innerHTML = "活动开始啦！";
+        return;
+      }
+      const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+      const hours = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+      const minutes = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
+      const seconds = Math.floor((diff % (1000 * 60)) / 1000);
+      countdownEl.innerHTML = `${days} 天 ${hours} 小时 ${minutes} 分钟 ${seconds} 秒`;
+    }, 1000);
+  </script>
+</body>
+</html>
